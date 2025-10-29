@@ -13,7 +13,7 @@ public class TesteAnalisadorLexico {
         BufferedReader reader = null;
 
         try {
-            reader = new BufferedReader(new FileReader("C:\\Users\\Samuel\\OneDrive\\Desktop\\analisadorLexico\\src\\com\\Principal\\Programa.lex"));
+            reader = new BufferedReader(new FileReader("src\\com\\Principal\\Programa.lex"));
 
             AnalisadorLexico analisador = new AnalisadorLexico(reader);
 

@@ -271,6 +271,40 @@ public class AnalisadorLexico {
                     }
                 } break;
 
+                case 38: {
+                    if (Character.isDigit(caractere)) {
+                        estado = 39;
+                        tipoAtual = Token.LITERALNUMERICO;
+                        sBuffer = new StringBuffer();
+                        sBuffer.append((char) caractere);
+                    } else {
+                        retoneparaBuffer(caractere);
+                        estado = getProximoEstado();
+                    }
+                } break;
+
+                case 39: {
+                    if (Character.isDigit(caractere)) {
+                        estado = 39;
+                        sBuffer.append((char) caractere);
+                    } else if (caractere == '.') {
+                        sBuffer.append('.');
+                        int d = pegardoBuffer();
+                        if (!Character.isDigit(d)) throw new LexerException("Erro Lexico: ponto sem digitos em literal numerico");
+                        while (Character.isDigit(d)) {
+                            sBuffer.append((char) d);
+                            d = pegardoBuffer();
+                        }
+                        retoneparaBuffer(d);
+                        tipoAtual = Token.LITERALFLOAT;
+                        valorAtual = new Float(sBuffer.toString());
+                        feito = true;
+                    } else {
+                        retoneparaBuffer(caractere);
+                        valorAtual = new Integer(sBuffer.toString());
+                        feito = true;
+                    }
+                } break;
 
                 case 41: {
                     if (caractere == '\'') {
