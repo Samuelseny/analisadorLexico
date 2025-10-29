@@ -1,9 +1,9 @@
-// Teste de tokens básicos e novos
+// Teste de tokens
 int a = 10;
 float b = 3.14;
 a = a + b;
 c = 2 ** 3;     // exponenciação
-d = 5 ^ 2;      // alternativa de exponenciação
+d = 5 ^ 2;      // exponenciação
 x = 4 << 1;     // shift left
 y = 8 >> 2;     // shift right
 flag = true;
